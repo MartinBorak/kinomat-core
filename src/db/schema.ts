@@ -1,5 +1,7 @@
 import { relations, sql } from 'drizzle-orm'
 import {
+  bigint,
+  boolean,
   date,
   index,
   integer,
@@ -12,6 +14,8 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core'
 
+import { type Language } from '../lib/language'
+import { type CinemaId } from '../types/cinema'
 import { type CityId } from '../types/city'
 
 // A mirror of the CITIES registry in src/types/city.ts, there so a cinema can carry a foreign key.
@@ -405,6 +409,97 @@ export const genres = pgTable('genre', {
   id: integer('id').primaryKey(),
   nameSk: text('name_sk').notNull(),
   nameEn: text('name_en').notNull(),
+})
+
+/*
+ * A reader's account, shaped by Better Auth, which reads and writes these five tables through its
+ * Drizzle adapter: the property names are its field names, the columns ours. Nothing the pipeline
+ * writes touches them, so a publish never disturbs an account.
+ */
+export const users = pgTable('user', {
+  id: text('id').primaryKey(),
+  // Better Auth requires it; the site shows the two names below, and keeps this their join.
+  name: text('name').notNull(),
+  email: text('email').notNull().unique(),
+  emailVerified: boolean('email_verified').notNull().default(false),
+  image: text('image'),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  firstName: text('first_name').notNull().default(''),
+  lastName: text('last_name').notNull().default(''),
+  // '' for a reader who chose none, who keeps whichever city and language they last looked at.
+  defaultCity: text('default_city').$type<CityId | ''>().notNull().default(''),
+  defaultLanguage: text('default_language').$type<Language | ''>().notNull().default(''),
+  // One list across every city: a city's cinemas are listed in the order they appear here.
+  cinemaOrder: text('cinema_order').$type<CinemaId>().array().notNull().default([]),
+})
+
+export const sessions = pgTable(
+  'session',
+  {
+    id: text('id').primaryKey(),
+    expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull(),
+    token: text('token').notNull().unique(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+    ipAddress: text('ip_address'),
+    userAgent: text('user_agent'),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+  },
+  (session) => [index('session_user_id_idx').on(session.userId)],
+)
+
+// A way to sign in: a password (provider credential) or a Google login.
+export const accounts = pgTable(
+  'account',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id').notNull(),
+    providerId: text('provider_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    accessToken: text('access_token'),
+    refreshToken: text('refresh_token'),
+    idToken: text('id_token'),
+    accessTokenExpiresAt: timestamp('access_token_expires_at', {
+      withTimezone: true,
+      mode: 'date',
+    }),
+    refreshTokenExpiresAt: timestamp('refresh_token_expires_at', {
+      withTimezone: true,
+      mode: 'date',
+    }),
+    scope: text('scope'),
+    password: text('password'),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  },
+  (account) => [index('account_user_id_idx').on(account.userId)],
+)
+
+// The tokens an emailed link carries: confirming an address, resetting a password.
+export const verifications = pgTable(
+  'verification',
+  {
+    id: text('id').primaryKey(),
+    identifier: text('identifier').notNull(),
+    value: text('value').notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  },
+  (verification) => [index('verification_identifier_idx').on(verification.identifier)],
+)
+
+// Sign-in attempts counted in the database, since each serverless instance would count its own.
+export const rateLimits = pgTable('rate_limit', {
+  id: text('id').primaryKey(),
+  key: text('key').notNull().unique(),
+  count: integer('count').notNull(),
+  lastRequest: bigint('last_request', { mode: 'number' }).notNull(),
 })
 
 export const programmeRelations = relations(programmes, ({ many }) => ({
