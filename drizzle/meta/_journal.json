@@ -64,6 +64,13 @@
       "when": 1796152331208,
       "tag": "0008_add_user_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796248463263,
+      "tag": "0009_drop_user_default_city",
+      "breakpoints": true
     }
   ]
 }
