@@ -71,6 +71,13 @@
       "when": 1796248463263,
       "tag": "0009_drop_user_default_city",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796250010750,
+      "tag": "0010_drop_user_default_language",
+      "breakpoints": true
     }
   ]
 }

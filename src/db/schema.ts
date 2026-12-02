@@ -14,7 +14,6 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core'
 
-import { type Language } from '../lib/language'
 import { type CinemaId } from '../types/cinema'
 import { type CityId } from '../types/city'
 
@@ -427,8 +426,6 @@ export const users = pgTable('user', {
   updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
   firstName: text('first_name').notNull().default(''),
   lastName: text('last_name').notNull().default(''),
-  // '' for a reader who chose none, who keeps whichever language they last looked at.
-  defaultLanguage: text('default_language').$type<Language | ''>().notNull().default(''),
   // One list across every city: a city's cinemas are listed in the order they appear here.
   cinemaOrder: text('cinema_order').$type<CinemaId>().array().notNull().default([]),
 })
