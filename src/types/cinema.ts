@@ -78,6 +78,13 @@ export const CINEMAS = [
     website: 'https://www.cine-max.sk/',
   },
   {
+    id: 'cinemax-max-poprad',
+    name: 'Cinemax OC Max',
+    address: 'Dlhé hony 4588/1, Poprad',
+    cityId: 'poprad',
+    website: 'https://www.cine-max.sk/',
+  },
+  {
     id: 'cinemax-max-presov',
     name: 'Cinemax OC Max',
     address: 'Vihorlatská 2, Prešov',
@@ -120,6 +127,13 @@ export const CINEMAS = [
     website: 'https://www.cine-max.sk/',
   },
   {
+    id: 'cinemax-tulip',
+    name: 'Cinemax Tulip',
+    address: 'Pltníky 2, Martin',
+    cityId: 'martin',
+    website: 'https://www.cine-max.sk/',
+  },
+  {
     id: 'edison-filmhub',
     name: 'Edison Filmhub',
     address: 'Baštová 348/6A, Bratislava',
@@ -133,6 +147,13 @@ export const CINEMAS = [
     cityId: 'banska-bystrica',
     // fkbb.sk forwards here: the club keeps no programme of its own beside its ticket seller's.
     website: 'https://www.ticketlive.sk/sk/event/filmovy-klub-banska-bystrica',
+  },
+  {
+    id: 'golden-apple-cinema',
+    name: 'Golden Apple Cinema',
+    address: 'Kamenné pole 4449/3, Liptovský Mikuláš',
+    cityId: 'liptovsky-mikulas',
+    website: 'https://www.gacinema.sk/',
   },
   {
     id: 'kino-film-europe',
@@ -170,11 +191,32 @@ export const CINEMAS = [
     website: 'https://www.kino-lumiere.sk/',
   },
   {
+    id: 'kino-mier',
+    name: 'Kino Mier',
+    address: 'Šafárikovo námestie 7, Spišská Nová Ves',
+    cityId: 'spisska-nova-ves',
+    website: 'https://kinomier.snv.sk/',
+  },
+  {
     id: 'kino-mladost',
     name: 'Kino Mladosť',
     address: 'Hviezdoslavovo námestie 17, Bratislava',
     cityId: 'bratislava',
     website: 'https://www.kinomladost.sk/',
+  },
+  {
+    id: 'kino-moskva',
+    name: 'Kino Moskva',
+    address: 'Moskovská 1, Martin',
+    cityId: 'martin',
+    website: 'https://www.kinomoskva.sk/',
+  },
+  {
+    id: 'kino-nicolaus',
+    name: 'Kino Nicolaus',
+    address: 'Dom kultúry, Hollého 4, Liptovský Mikuláš',
+    cityId: 'liptovsky-mikulas',
+    website: 'https://kinonicolaus.imafex.sk/',
   },
   {
     id: 'kino-nostalgia',
@@ -205,6 +247,13 @@ export const CINEMAS = [
     website: 'https://slovenskyumeleckydvor.sk/kino/',
   },
   {
+    id: 'kino-tatran',
+    name: 'Kino Tatran',
+    address: 'Námestie sv. Egídia 43/86, Poprad',
+    cityId: 'poprad',
+    website: 'https://www.kinotatran.sk/',
+  },
+  {
     id: 'kino-usmev',
     name: 'Kino Úsmev',
     address: 'Kasárenské námestie 1, Košice',
@@ -217,6 +266,13 @@ export const CINEMAS = [
     address: 'Kino Palace, Radlinského 108/9, Nitra',
     cityId: 'nitra',
     website: 'https://www.kinoklubnitra.sk/',
+  },
+  {
+    id: 'kinoteka-sommelier',
+    name: 'Kinotéka Sommelier',
+    address: 'Stavbárska 16, Martin',
+    cityId: 'martin',
+    website: 'https://www.kinoteka.sk/program',
   },
   {
     id: 'mlyny-cinemas',
@@ -245,6 +301,13 @@ export const CINEMAS = [
     address: 'Eperia Shopping Mall, Arm. gen. L. Svobodu 25, Prešov',
     cityId: 'presov',
     website: 'https://presov.sterio.sk/',
+  },
+  {
+    id: 'sterio-spisska-nova-ves',
+    name: 'STERIO Kino Spišská Nová Ves',
+    address: 'OC Madaras, Mlynská 39, Spišská Nová Ves',
+    cityId: 'spisska-nova-ves',
+    website: 'https://snv.sterio.sk/',
   },
   {
     id: 'sterio-zilina',

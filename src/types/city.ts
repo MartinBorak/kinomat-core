@@ -28,12 +28,36 @@ export const CITIES = [
     slovakLocative: 'v Košiciach',
     slovakPluralAdjective: 'košických',
   },
+  {
+    id: 'liptovsky-mikulas',
+    name: 'Liptovský Mikuláš',
+    slovakLocative: 'v Liptovskom Mikuláši',
+    slovakPluralAdjective: 'liptovskomikulášskych',
+  },
+  {
+    id: 'martin',
+    name: 'Martin',
+    slovakLocative: 'v Martine',
+    slovakPluralAdjective: 'martinských',
+  },
   { id: 'nitra', name: 'Nitra', slovakLocative: 'v Nitre', slovakPluralAdjective: 'nitrianskych' },
+  {
+    id: 'poprad',
+    name: 'Poprad',
+    slovakLocative: 'v Poprade',
+    slovakPluralAdjective: 'popradských',
+  },
   {
     id: 'presov',
     name: 'Prešov',
     slovakLocative: 'v Prešove',
     slovakPluralAdjective: 'prešovských',
+  },
+  {
+    id: 'spisska-nova-ves',
+    name: 'Spišská Nová Ves',
+    slovakLocative: 'v Spišskej Novej Vsi',
+    slovakPluralAdjective: 'spišskonovoveských',
   },
   {
     id: 'trencin',
